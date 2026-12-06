@@ -6,7 +6,7 @@ import { heartbeat } from "@/app/actions/children";
 import { HEARTBEAT_MS } from "@/lib/learning/pause";
 
 /**
- * While the child's screen is open and visible, check in every 45 s: the parent sees "on Arivupulla now",
+ * While the child's screen is open and visible, check in every 45 s: the parent sees "on the app now",
  * and if a grown-up has paused (or un-paused) the app, the screen updates within a minute.
  */
 export function Heartbeat({ paused }: { paused: boolean }) {

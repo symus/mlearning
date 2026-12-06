@@ -7,13 +7,14 @@ import { cancelInvite, invite, lobby, respond, type LobbyView } from "@/app/acti
 import { Avatar } from "@/components/avatar";
 import { Muchi } from "@/components/mascot";
 import { useSfx } from "@/components/child/prefs";
+import { brand } from "@/config/brand";
 
 const POLL_MS = 2500;
 
 const BLOCKED: Record<string, string> = {
   "no-class": "Playing with classmates is for school classes.",
   "games-off": "Your teacher has switched games off for now.",
-  paused: "A grown-up has paused Arivupulla for a while.",
+  paused: `A grown-up has paused ${brand.name} for a while.`,
   "daily-limit": "That's your learning time for today. Play again tomorrow!",
   offline: "That classmate isn't here right now.",
   busy: "One of you is already in a game.",
@@ -133,7 +134,7 @@ export function GamesLobby({ initialDeck }: { initialDeck?: string }) {
 
       <section aria-labelledby="who" className="space-y-3">
         <h2 id="who" className="text-2xl font-bold">2. Who&apos;s here?</h2>
-        {here.length === 0 && <p className="rounded-2xl bg-white/10 p-4 text-white/80">Nobody else from your class is here right now. When a classmate opens Arivupulla, they&apos;ll pop up here!</p>}
+        {here.length === 0 && <p className="rounded-2xl bg-white/10 p-4 text-white/80">Nobody else from your class is here right now. When a classmate opens {brand.name}, they&apos;ll pop up here!</p>}
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {here.map((c) => (
             <li key={c.id} className="flex items-center gap-3 rounded-3xl bg-white/15 p-3">

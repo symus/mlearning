@@ -16,8 +16,8 @@
   --color-surface: #ffffff;
   --color-line: #ebe5d8;
 
-  --color-brand: #5b3fd9;
-  --color-brand-dark: #4429b8;
+  --color-brand: #5b4bdb;
+  --color-brand-dark: #4b3cc2;
   --color-brand-soft: #efeaff;
 
   --color-sun: #ffc23d;
@@ -88,7 +88,7 @@ h1, h2, h3, .font-display {
     radial-gradient(circle at 70% 35%, rgb(255 255 255 / 0.4) 0 1px, transparent 2px),
     radial-gradient(circle at 40% 80%, rgb(255 255 255 / 0.35) 0 1px, transparent 2px),
     radial-gradient(circle at 85% 75%, rgb(255 255 255 / 0.45) 0 1px, transparent 2px),
-    radial-gradient(1200px 600px at 10% -10%, #5b3fd9 0, transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, #5b4bdb 0, transparent 60%),
     radial-gradient(900px 500px at 110% 110%, #1f9d6b 0, transparent 55%);
   background-size: 180px 180px, 240px 240px, 200px 200px, 260px 260px, auto, auto;
 }

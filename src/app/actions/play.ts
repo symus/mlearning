@@ -29,7 +29,7 @@ function findItem(body: ActivityBody, itemId: string): { item: Item; level: numb
 
 export async function startAttempt(slug: string, startLevel: number): Promise<{ attemptId: string } | { error: string }> {
   const { session, child } = await requireChildSession();
-  if (isPaused(child.pausedUntil)) return { error: "paused" }; // a grown-up paused Arivupulla
+  if (isPaused(child.pausedUntil)) return { error: "paused" }; // a grown-up paused the app
   const activity = await db.activity.findFirst({ where: { slug, status: "PUBLISHED" } });
   if (!activity) return { error: "This activity isn't available." };
   const plan = await getPlan(session.userId);
@@ -47,7 +47,7 @@ export interface AnswerFeedback {
   remedy?: string; // targeted help after a first wrong try
   explanation?: string;
   correctAnswer?: string;
-  paused?: boolean; // a grown-up paused Arivupulla: the answer was not recorded
+  paused?: boolean; // a grown-up paused the app: the answer was not recorded
 }
 
 /** Check an answer on the server. A first wrong try returns targeted help; the second shows the explanation. */

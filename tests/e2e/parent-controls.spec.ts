@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { answerCorrectly, newFamilyWithChild } from "./helpers";
 
-test("parent sees what the child is doing right now, pauses Arivupulla mid-lesson, then unlocks it", async ({ page, browser }) => {
+test("parent sees what the child is doing right now, pauses Musfir Learn mid-lesson, then unlocks it", async ({ page, browser }) => {
   await newFamilyWithChild(page, { nickname: "Nia", age: 7, pin: "9753" });
   await page.goto("/play/exit");
   await page.getByLabel("Parent PIN").fill("9753");
@@ -40,9 +40,9 @@ test("parent sees what the child is doing right now, pauses Arivupulla mid-lesso
   await answerCorrectly(tablet, "number-bonds-to-10");
   await expect(tablet.getByRole("heading", { name: /Time for a break!/ })).toBeVisible();
   await tablet.goto("/play");
-  await expect(tablet.getByRole("heading", { name: /Arivupulla is resting/ })).toBeVisible();
+  await expect(tablet.getByRole("heading", { name: /Musfir Learn is resting/ })).toBeVisible();
   await tablet.goto("/play/activities");
-  await expect(tablet.getByRole("heading", { name: /Arivupulla is resting/ })).toBeVisible();
+  await expect(tablet.getByRole("heading", { name: /Musfir Learn is resting/ })).toBeVisible();
   await page.goto("/parent");
   await expect(page.getByText("🔒 Paused")).toBeVisible();
   await expect(page.getByTestId("live-status")).toContainText("seeing the “resting” screen");

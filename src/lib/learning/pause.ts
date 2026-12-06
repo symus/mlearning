@@ -6,7 +6,7 @@ export type PauseOption = (typeof PAUSE_OPTIONS)[number];
 
 export const PAUSE_LABEL: Record<PauseOption, string> = { "30m": "30 minutes", "1h": "1 hour", tomorrow: "Until tomorrow morning" };
 
-/** The child's screen checks in this often; a child seen within ONLINE_MS is "on Arivupulla now". */
+/** The child's screen checks in this often; a child seen within ONLINE_MS is "on the app now". */
 export const HEARTBEAT_MS = 45_000;
 export const ONLINE_MS = 2 * 60_000;
 const MAX_PAUSE_MS = 36 * 3600_000;

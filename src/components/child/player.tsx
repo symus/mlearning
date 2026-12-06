@@ -14,6 +14,7 @@ import { useSpeech } from "./use-speech";
 import { WatchPlayer } from "./watch-player";
 import { useChildPrefs, useSfx } from "./prefs";
 import { Confetti, GiftBox, StarRating } from "./celebration";
+import { brand } from "@/config/brand";
 
 export interface PlayerActivity {
   slug: string;
@@ -162,7 +163,7 @@ export function Player({
     const fb = await submitAnswer({ attemptId, itemId: item.id, answer, hintsUsed: hintsShown, tryNumber, timeMs: Date.now() - shownAt.current });
     setBusy(false);
     if (fb.paused) {
-      // A grown-up paused Arivupulla: stop here; this lesson can be finished later.
+      // A grown-up paused the app: stop here; this lesson can be finished later.
       setBlocked("paused");
       setPhase("blocked");
       return;
@@ -318,7 +319,7 @@ export function Player({
               {blocked === "paused" ? (
                 <>
                   <h2 className="text-2xl font-bold">😴 Time for a break!</h2>
-                  <p className="max-w-md text-lg">A grown-up has paused Arivupulla for a while. Your lesson is saved, so you can finish it later.</p>
+                  <p className="max-w-md text-lg">A grown-up has paused {brand.name} for a while. Your lesson is saved, so you can finish it later.</p>
                 </>
               ) : blocked === "daily-limit" ? (
                 <>
