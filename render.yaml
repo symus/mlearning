@@ -1,0 +1,29 @@
+# Render Blueprint for Musfir Learn (learn.musfirplay.com): the adaptive learning path of the Musfir family.
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repository. Full steps: docs/09-deployment.md.
+#
+# Database: Musfir Learn shares Musfir Play's paid PostgreSQL server (learnplay-db) but has its OWN database and
+# user inside it, so neither app can see the other's data. Create them once (docs/09-deployment.md), then paste the
+# connection string into DATABASE_URL. No database is created here, so nothing can fall back to a free one.
+
+services:
+  - type: web
+    name: musfir-learn
+    runtime: docker
+    plan: free # sleeps after ~15 minutes idle; "starter" keeps it always on
+    region: frankfurt # same region as learnplay-db
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # postgresql://musfirlearn:<password>@<learnplay-db internal host>:5432/musfirlearn?schema=public
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_URL
+        value: https://learn.musfirplay.com
+      - key: MUSFIR_PLAY_URL
+        value: https://musfirplay.com
+      # Your email: that account gets the content-review area (/admin) when it signs up or logs in.
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: SESSION_TTL_DAYS
+        value: "30"

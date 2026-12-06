@@ -32,7 +32,7 @@ test("a parent signs up, adds a child, the child learns, and progress appears", 
 
   // Landing → signup (with validation)
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /child of knowledge/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /learns to shine/ })).toBeVisible();
   await page.getByRole("link", { name: "Start free" }).first().click();
   await page.getByRole("button", { name: "Create free account" }).click();
   await expect(page.getByText("Please enter your name.")).toBeVisible();

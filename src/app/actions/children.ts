@@ -145,7 +145,7 @@ export async function updateMyPrefs(prefs: { soundEffects: boolean; narration: b
   return { ok: true };
 }
 
-/** Parent: pause Arivupulla for this child for a while (every device, including card logins). */
+/** Parent: pause the app for this child for a while (every device, including card logins). */
 export async function pauseChild(childId: string, option: string, tzOffsetMinutes: number): Promise<void> {
   const session = await requireParent();
   const child = await getOwnedChild(session.userId, childId);

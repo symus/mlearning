@@ -1,8 +1,9 @@
-# Arivupulla
+# Musfir Learn
 
-An adaptive learning universe for children aged 3–12. Maths and reading adventures built on carefully designed original content, with clear, honest progress for parents. No ads, no chat, no public profiles.
+*(formerly "Arivupulla")* Part of the Musfir family, next to [Musfir Play](https://musfirplay.com): an adaptive learning universe for children aged 3–12. Maths and reading adventures built on carefully designed original content, with clear, honest progress for parents. No ads, no chat, no public profiles.
 
-> "Arivupulla" is a working name. Change it in `src/config/brand.ts`.
+> The name, support email and the link to Musfir Play live in `src/config/brand.ts` and `src/config/links.ts`.
+> Live at **learn.musfirplay.com**: see [09 Deployment](docs/09-deployment.md).
 
 ## Documentation
 
@@ -16,6 +17,7 @@ An adaptive learning universe for children aged 3–12. Maths and reading advent
 | [06 Content standard](docs/06-content-standard.md) | The 13-part activity contract and review workflow |
 | [07 Risks](docs/07-risks.md) | Educational, privacy, technical and business risks |
 | [08 Roadmap & status](docs/08-roadmap-and-status.md) | Phases and next steps |
+| [09 Deployment](docs/09-deployment.md) | Render, the shared database, content import, learn.musfirplay.com |
 
 ## Tech stack
 
@@ -123,8 +125,8 @@ The end-to-end journey covers: landing → sign-up validation → sign-up → ad
 The app is a standard container (`output: "standalone"`).
 
 ```bash
-docker build -t arivupulla .
-docker run -p 3000:3000 -e DATABASE_URL=postgresql://... arivupulla
+docker build -t musfir-learn .
+docker run -p 3000:3000 -e DATABASE_URL=postgresql://... musfir-learn
 ```
 
 The container runs `prisma migrate deploy` on start, then the server. Run the seed or `content:import` once from a job or a one-off container. Full local stack: `docker compose up --build` (the app plus Postgres), then `docker compose run --rm seed`.

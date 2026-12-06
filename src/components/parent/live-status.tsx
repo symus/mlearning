@@ -1,5 +1,6 @@
 import type { Presence } from "@/lib/learning/pause";
 import { LocalTime } from "@/components/local-time";
+import { brand } from "@/config/brand";
 
 /** "Right now" line for a parent: playing / on the app / last active / not played yet. */
 export function LiveStatus({ presence, nickname, paused = false }: { presence: Presence; nickname: string; paused?: boolean }) {
@@ -9,7 +10,7 @@ export function LiveStatus({ presence, nickname, paused = false }: { presence: P
       {paused && (presence.state === "playing" || presence.state === "online") && (
         <>
           {dot("bg-warning")}
-          <span><strong>On Arivupulla now</strong> · seeing the “resting” screen (paused)</span>
+          <span><strong>On {brand.name} now</strong> · seeing the “resting” screen (paused)</span>
         </>
       )}
       {!paused && presence.state === "playing" && (
@@ -24,7 +25,7 @@ export function LiveStatus({ presence, nickname, paused = false }: { presence: P
       {!paused && presence.state === "online" && (
         <>
           {dot("animate-pulse bg-success")}
-          <span><strong>On Arivupulla now</strong> · looking around (maps, stickers or songs)</span>
+          <span><strong>On {brand.name} now</strong> · looking around (maps, stickers or songs)</span>
         </>
       )}
       {presence.state === "away" && (

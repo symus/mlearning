@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Muchi } from "@/components/mascot";
 import { Logo } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
+import { musfirPlayUrl } from "@/config/links";
 import { WorldArt } from "@/components/art/worlds";
 import { CharacterArt } from "@/components/art/characters";
 import { Visual } from "@/components/child/visual";
@@ -36,6 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             <a href="#parents" className="hover:text-brand">For parents</a>
             <a href="#pricing" className="hover:text-brand">Pricing</a>
             <Link href="/safety" className="hover:text-brand">Safety</Link>
+            <a href={musfirPlayUrl()} className="hover:text-brand" title={brand.family.description}>🎮 {brand.family.name}</a>
           </div>
           <div className="flex items-center gap-2">
             <ButtonLink href="/login" variant="ghost" size="sm">Log in</ButtonLink>
@@ -64,10 +66,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                 Ages 3–12 · Maths &amp; reading · No ads, ever
               </p>
               <h1 className="text-4xl font-bold leading-[1.08] sm:text-5xl md:text-6xl">
-                Where every child becomes a <span className="text-sun">child of knowledge</span>.
+                Where every child learns to <span className="text-sun">shine</span>.
               </h1>
               <p className="mt-5 max-w-xl text-lg text-white/80">
-                <strong className="text-white">{brand.name}</strong> (அறிவுப்புள்ள) is a learning universe of worlds to explore, songs to sing and real challenges to solve.
+                <strong className="text-white">{brand.name}</strong> is a learning universe of worlds to explore, songs to sing and real challenges to solve.
                 Every activity is written by educators, adapts to your child, and shows you exactly what they&apos;ve learned.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">

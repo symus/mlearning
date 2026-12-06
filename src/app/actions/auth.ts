@@ -6,6 +6,7 @@ import { hashSecret, verifySecret } from "@/lib/auth/password";
 import { createSession, destroySession } from "@/lib/auth/session";
 import { childLoginSchema, fieldErrors, loginSchema, signupSchema, teacherSignupSchema, type FormState } from "@/lib/validation";
 import { LOCK_MINUTES, MAX_FAILED_LOGINS, isLocked } from "@/lib/auth/child-login";
+import { isAdminEmail } from "@/lib/auth/admins";
 
 const CONSENT_VERSION = "2026-11";
 
@@ -35,6 +36,8 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
       email,
       displayName,
       country,
+      // The site owner's address (ADMIN_EMAILS) gets the content-review area as well.
+      ...(isAdminEmail(email) ? { role: "ADMIN" as const } : {}),
       passwordHash,
       parentPinHash,
       subscription: { create: { plan: "FREE" } },
@@ -85,6 +88,9 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   // Same message for unknown email and wrong password (no account enumeration).
   const ok = await verifySecret(parsed.data.password, user?.passwordHash ?? (await getDummyHash()));
   if (!user || !ok) return { message: "That email and password don't match. Please try again.", values };
+  if (user.role === "PARENT" && isAdminEmail(user.email)) {
+    await db.user.update({ where: { id: user.id }, data: { role: "ADMIN", auditLogs: { create: { action: "account.admin-granted" } } } });
+  }
 
   await destroySession(); // replace any child-card session on this device
   await createSession(user.id);
