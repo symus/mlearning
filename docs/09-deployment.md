@@ -20,7 +20,7 @@ It uses Musfir Play's **paid** PostgreSQL server (`learnplay-db`), with its **ow
 
 ## 2. Create the web service
 
-1. Render → **New → Blueprint** → choose the `mlearning` repository (branch `main`).
+1. Render → **New → Blueprint** → choose the `mlearning` repository and its default branch (`ccr-36c59038-mxcfxv`, shown first).
 2. Fill in `DATABASE_URL` (above) and `ADMIN_EMAILS` (your email). Create.
 3. The container applies the database migrations on every start, then serves the app. Wait until `/api/health` shows `{"status":"UP"}`.
 
