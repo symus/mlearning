@@ -3,20 +3,17 @@
 Musfir Learn runs on [Render](https://render.com) next to Musfir Play, under the same brand and domain:
 **musfirplay.com** for games, **learn.musfirplay.com** for the adaptive learning path.
 
-It uses Musfir Play's **paid** PostgreSQL server (`learnplay-db`), with its **own database and user** inside it.
-(Never a free Render database: those expire after 30 days and are deleted 14 days later.)
+Its database is a free **[Neon](https://neon.com)** project of its own (never expires, 1 GB; sleeps after 5 minutes
+without use and wakes in about a second), separate from Musfir Play's. Never use a free Render database: those are
+deleted after 30 days plus a 14-day grace period.
 
 ## 1. Create the database (once)
 
-1. Render → **learnplay-db** → **Connect** → copy the **External Database URL**.
-2. Connect with any PostgreSQL client (e.g. TablePlus, or `psql "<external URL>"`) and run, with a new long random password:
-   ```sql
-   CREATE ROLE musfirlearn LOGIN PASSWORD '<new long random password>';
-   CREATE DATABASE musfirlearn OWNER musfirlearn;
-   ```
-3. Your `DATABASE_URL` is then
-   `postgresql://musfirlearn:<that password>@<learnplay-db INTERNAL hostname>:5432/musfirlearn?schema=public`
-   (the internal hostname starts with `dpg-` and is shown under **Connections**). Keep the password only in Render.
+1. Sign in at [neon.com](https://neon.com) (the same account as Musfir Play's database is fine).
+2. **New project**: name `musfirlearn`, Postgres **16** or newer, region **AWS Europe Central 1 (Frankfurt)**.
+3. **Connect** → turn **Connection pooling off** (Prisma migrations need a direct connection) → copy the string:
+   `postgresql://neondb_owner:PASSWORD@ep-example-123456.eu-central-1.aws.neon.tech/neondb?sslmode=require`
+   That whole line is your `DATABASE_URL`. Keep it secret: only in Render (and in the import command below).
 
 ## 2. Create the web service
 
@@ -30,7 +27,7 @@ Content lives in `content/` and is imported with the project's script, from your
 
 ```bash
 npm ci
-DATABASE_URL="<learnplay-db EXTERNAL url, with user musfirlearn and database musfirlearn>" npm run content:import
+DATABASE_URL="<the same Neon connection string>" npm run content:import
 ```
 
 New activities arrive **in review**: sign up on the site with your `ADMIN_EMAILS` address, open **/admin** and approve them.
@@ -52,7 +49,7 @@ Never run `npm run db:seed` against the live database: it creates demo accounts 
 
 | Name | Value |
 |---|---|
-| `DATABASE_URL` | the musfirlearn connection string (secret) |
+| `DATABASE_URL` | the Neon `musfirlearn` connection string (secret) |
 | `APP_URL` | `https://learn.musfirplay.com` (used in QR login cards) |
 | `MUSFIR_PLAY_URL` | `https://musfirplay.com` (header and footer links) |
 | `ADMIN_EMAILS` | comma-separated admin emails |
